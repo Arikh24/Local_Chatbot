@@ -4,8 +4,8 @@ import time
 
 MODEL = "qwen3:1.7b"
 SYSTEM_PROMPT = "You are a helpful assistant. Answer briefly."
-MAX_HISTORY = 9     # last 4 Q&A pairs + current question
-MAX_CHARS = 4000    # longer messages may not fit in the 4096-token context window
+MAX_HISTORY = 9     
+MAX_CHARS = 4000    
 
 st.title("Hello I am FRIDAY,"
          "              𝕨𝕙𝕒𝕥 𝕕𝕠 𝕪𝕠𝕦 𝕨𝕒𝕟𝕥 𝕥𝕠 𝕜𝕟𝕠𝕨?")
@@ -52,9 +52,9 @@ elif user_input:
                 recent = st.session_state.messages[1:][-MAX_HISTORY:]
                 messages_to_send = [system_msg] + recent
 
-                start = time.time()  # start timer
+                start = time.time() 
                 response = ollama.chat(model=MODEL, messages=messages_to_send, think=False)
-                elapsed = time.time() - start  # total response time (seconds)
+                elapsed = time.time() - start 
                 tok_per_sec = response.eval_count / (response.eval_duration / 1_000_000_000)
                 reply = response["message"]["content"]
             except ConnectionError:
@@ -72,4 +72,4 @@ elif user_input:
             st.caption(f"⏱ {elapsed:.2f}s · {tok_per_sec:.1f} tok/s · {MODEL}")
             st.session_state.messages.append({"role": "assistant", "content": reply})
         else:
-            st.session_state.messages.pop()  # remove failed user message
+            st.session_state.messages.pop() 
