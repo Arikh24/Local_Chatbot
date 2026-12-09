@@ -6,7 +6,7 @@ Built with **Ollama** (local inference) and **Streamlit** (web UI) for the Enyx 
 - Model: **Qwen3 1.7B** (`qwen3:1.7b`, 4-bit `Q4_K_M`)
 - Works **offline** after the model is downloaded once
 - Research, testing and performance results: see [RESEARCH.md](RESEARCH.md)
-- 🎥 **Demo video:** https://youtu.be/LplpnBnEsjs?si=WKCtoZnFjg65MCJI
+- 🎥 **Demo video:** https://youtu.be/LplpnBnEsjs
 
 ---
 
