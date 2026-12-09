@@ -6,6 +6,7 @@ Built with **Ollama** (local inference) and **Streamlit** (web UI) for the Enyx 
 - Model: **Qwen3 1.7B** (`qwen3:1.7b`, 4-bit `Q4_K_M`)
 - Works **offline** after the model is downloaded once
 - Research, testing and performance results: see [RESEARCH.md](RESEARCH.md)
+- 🎥 **Demo video:** https://youtu.be/LplpnBnEsjs?si=WKCtoZnFjg65MCJI
 
 ---
 
@@ -24,13 +25,13 @@ Built with **Ollama** (local inference) and **Streamlit** (web UI) for the Enyx 
 
 ## Tech Stack
 
-| Part | Tool | Version used |
-|---|---|---|
-| Language | Python | 3.15.2 |
-| Local inference | Ollama | TODO: run `ollama version is 0.40.21` |
-| Model | Qwen3 1.7B (`qwen3:1.7b`, Q4_K_M)
-| UI | Streamlit | 1.68.0 |
-| Ollama client | `ollama` Python library | 0.6.5 |
+| Part            | Tool                              | Version used                          |
+| --------------- | --------------------------------- | ------------------------------------- |
+| Language        | Python                            | 3.15.2                                |
+| Local inference | Ollama                            | TODO: run `ollama version is 0.40.21` |
+| Model           | Qwen3 1.7B (`qwen3:1.7b`, Q4_K_M) |
+| UI              | Streamlit                         | 1.68.0                                |
+| Ollama client   | `ollama` Python library           | 0.6.5                                 |
 
 ## Hardware Tested On
 
@@ -42,6 +43,7 @@ Built with **Ollama** (local inference) and **Streamlit** (web UI) for the Enyx 
 ## Installation
 
 ### 1. Install Ollama and download the model
+
 1. Download and install Ollama from https://ollama.com
 2. Open a terminal and download the model (about 1.4 GB, needed only once):
    ```
@@ -49,18 +51,21 @@ Built with **Ollama** (local inference) and **Streamlit** (web UI) for the Enyx 
    ```
 
 ### 2. Get the code
+
 ```
 git clone https://github.com/Arikh24/Local_Chatbot.git
 cd Local_Chatbot
 ```
 
 ### 3. Create a virtual environment and install packages
+
 ```
 python -m venv venv
 .\venv\Scripts\Activate.ps1        # Windows PowerShell
 # source venv/bin/activate         # macOS / Linux
 pip install -r requirements.txt
 ```
+
 If PowerShell blocks the activate script, run once:
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
@@ -79,12 +84,12 @@ Note: the **first** message after starting takes about 10 seconds because the mo
 
 Settings are constants at the top of `app.py`:
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `MODEL` | `qwen3:1.7b` | ollama version is 0.40.21 |
-| `SYSTEM_PROMPT` | `You are a helpful assistant. Answer briefly.` | Default system prompt |
-| `MAX_HISTORY` | `9` | Number of recent messages sent to the model (4 Q&A pairs + current question) |
-| `MAX_CHARS` | `4000` | Maximum length of one user message |
+| Setting         | Default                                        | Meaning                                                                      |
+| --------------- | ---------------------------------------------- | ---------------------------------------------------------------------------- |
+| `MODEL`         | `qwen3:1.7b`                                   | ollama version is 0.40.21                                                    |
+| `SYSTEM_PROMPT` | `You are a helpful assistant. Answer briefly.` | Default system prompt                                                        |
+| `MAX_HISTORY`   | `9`                                            | Number of recent messages sent to the model (4 Q&A pairs + current question) |
+| `MAX_CHARS`     | `4000`                                         | Maximum length of one user message                                           |
 
 ## Project Structure
 
@@ -100,13 +105,13 @@ Local_Chatbot/
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---|---|
-| "Cannot connect to Ollama" | Start Ollama (open the app or run `ollama serve`) |
-| `Model error: model "..." not found` | Run `ollama pull qwen3:1.7b` |
-| First answer is very slow | Normal: the model is loading. Next answers are fast |
-| `ModuleNotFoundError` | Activate the virtual environment, then `pip install -r requirements.txt` |
-| `python app.py` shows warnings and no UI | Use `streamlit run app.py` |
+| Problem                                  | Fix                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------ |
+| "Cannot connect to Ollama"               | Start Ollama (open the app or run `ollama serve`)                        |
+| `Model error: model "..." not found`     | Run `ollama pull qwen3:1.7b`                                             |
+| First answer is very slow                | Normal: the model is loading. Next answers are fast                      |
+| `ModuleNotFoundError`                    | Activate the virtual environment, then `pip install -r requirements.txt` |
+| `python app.py` shows warnings and no UI | Use `streamlit run app.py`                                               |
 
 ## Offline Use
 
